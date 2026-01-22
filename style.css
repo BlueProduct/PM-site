@@ -1,0 +1,203 @@
+/* ==========================================================================
+   1. GLOBAL RESET & VARIABLES
+   ========================================================================== */
+:root {
+    --primary: #2563eb;
+    --dark: #1e293b;
+    --light-bg: #f8fafc;
+    --text: #334155;
+}
+
+html { scroll-behavior: smooth; }
+
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    line-height: 1.6; 
+    color: var(--text); 
+    margin: 0; 
+    padding: 0;
+    background-color: #ffffff;
+}
+
+/* ==========================================================================
+   2. NAVIGATION (Strictly matching PM Hub style)
+   ========================================================================== */
+nav { 
+    background: var(--dark); 
+    color: white; 
+    padding: 1rem 5%; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav .logo { 
+    font-size: 1.5rem; 
+    font-weight: bold; 
+    color: #fff; 
+}
+
+nav .links a { 
+    color: white; 
+    text-decoration: none; 
+    margin-left: 20px; 
+    font-weight: 500; 
+    transition: 0.3s; 
+}
+
+nav .links a:hover { 
+    color: #60a5fa; 
+}
+
+/* ==========================================================================
+   3. CONTAINER & COMMON HEADERS
+   ========================================================================== */
+.container { 
+    max-width: 1000px; 
+    margin: 0 auto; 
+    padding: 40px 20px; 
+}
+
+/* Unified Hero/Header Style */
+.hero, header:not(nav header) { 
+    text-align: center; 
+    padding: 60px 20px; 
+    background: var(--light-bg); 
+    border-radius: 15px; 
+    margin-bottom: 40px; 
+}
+
+/* Specific Strategy Header (Blue border at bottom) */
+.strategy-header { 
+    text-align: left; /* As seen in old_1.PNG */
+    border-bottom: 3px solid var(--primary); 
+    padding-bottom: 20px; 
+    margin-bottom: 40px; 
+    background: transparent !important; /* To match original look */
+    border-radius: 0 !important;
+}
+
+/* ==========================================================================
+   4. COMPONENT EFFECTS (Pillars, Phases, Resources)
+   ========================================================================== */
+.pillars, .resource-grid { 
+    display: flex; 
+    gap: 20px; 
+    margin: 30px 0; 
+}
+
+/* Base Card Style */
+.pillar, .phase-card, .resource-card { 
+    flex: 1; 
+    padding: 25px; 
+    border: 1px solid #e2e8f0; 
+    border-radius: 12px; 
+    background: white;
+    transition: 0.3s ease;
+}
+
+/* Interactive Hover Effect */
+.pillar:hover, .resource-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+    border-color: var(--primary); /* From resources.html */
+}
+
+/* Strategy Phase Card specifics (Blue left border) */
+.phase-card {
+    display: block; /* Stack vertically */
+    text-align: left;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--primary);
+    background: var(--light-bg);
+}
+
+.phase-number { 
+    font-weight: bold; 
+    color: var(--primary); 
+    text-transform: uppercase; 
+    font-size: 0.9rem; 
+}
+
+/* Resource Card specifics (Tags) */
+.tag {
+    background: #dbeafe;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    align-self: flex-start;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   5. SHARED FOOTER
+   ========================================================================== */
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 60px 5% 20px;
+    margin-top: 80px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.footer-section h4 {
+    color: #60a5fa;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.footer-links { list-style: none; padding: 0; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a { color: #cbd5e1; text-decoration: none; transition: 0.3s; }
+.footer-links a:hover { color: white; }
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 768px) {
+    .pillars, .resource-grid { flex-direction: column; }
+    nav { flex-direction: column; gap: 15px; }
+}
+
+/* Style spécifique pour l'image du Hero */
+.hero-image-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-main-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px; /* Pour garder la cohérence avec vos cartes */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Ajoute de la profondeur */
+    transition: transform 0.3s ease;
+}
+
+.hero-main-image:hover {
+    transform: scale(1.02); /* Effet de zoom léger au survol */
+}
